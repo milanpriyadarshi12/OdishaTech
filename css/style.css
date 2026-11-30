@@ -2458,7 +2458,7 @@ main .final-cta{padding-bottom:60px}
 .loc-card { padding: 22px; border: 1px solid #e0e9f6; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px -24px rgba(11,29,59,.35); }
 .loc-card h3 { margin: 0 0 8px; color: var(--navy); font: 700 17px/1.3 var(--font-display); }
 .loc-card p, .loc-text, .loc-list span, .loc-faq p { margin: 0; color: #55698a; font-size: 15px; line-height: 1.7; }
-.loc-text a, .loc-other a, .loc-footer a { color: var(--blue); font-weight: 600; }
+.loc-text a, .loc-other a, .loc-footer a, .loc-faq p a, .ab2 .ab2-narrative-card p a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .loc-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .loc-list li { display: grid; gap: 6px; padding: 20px 22px; border-left: 4px solid var(--blue); border-radius: 14px; background: #fff; box-shadow: 0 10px 28px -22px rgba(11,29,59,.35); }
 .loc-list strong { color: var(--navy); font: 700 16px/1.3 var(--font-display); }
@@ -2473,3 +2473,28 @@ main .final-cta{padding-bottom:60px}
 .loc-footer { padding: 32px 20px 40px; text-align: center; color: #6b7f9c; font-size: 13px; }
 @media (max-width: 900px) { .loc-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .loc-grid, .loc-list { grid-template-columns: 1fr; } .loc-home-link { display: none; } .loc-lede { font-size: 16px; } .loc-page main { padding-top: 84px; } }
+
+
+/* Review success panel (replaces the form after a confirmed submission) */
+.tm-modal-content.is-success > :not(.tm-success) { display: none; }
+.tm-success { display: grid; justify-items: center; gap: 14px; padding: 34px 22px; text-align: center; border: 1px solid #bfe8d2; border-radius: 22px; background: linear-gradient(180deg, #f1fbf6, #fff); animation: tm-success-in .35s var(--ease) both; }
+.tm-success[hidden] { display: none; }
+.tm-success-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #22b573, #14934f); font-size: 28px; font-weight: 800; box-shadow: 0 12px 24px -10px rgba(20,147,79,.6); }
+.tm-success p { margin: 0; max-width: 360px; color: #0f5d37; font-size: 16px; font-weight: 600; line-height: 1.6; }
+@keyframes tm-success-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tm-success { animation: none; } }
+
+/* Welcome card close button: circular, overlapping the top-right corner, never clipped */
+.promo-overlay .promo-dialog { overflow: visible; }
+.promo-overlay .promo-close { z-index: 5; top: -12px; right: -12px; width: 40px; height: 40px; border: 2px solid #fff; border-radius: 50%; background: var(--navy); color: #fff; font-size: 24px; line-height: 1; text-shadow: none; box-shadow: 0 10px 22px -8px rgba(7,20,50,.65); transition: background .2s ease, transform .2s ease; }
+.promo-overlay .promo-close:hover { background: var(--blue); color: #fff; transform: scale(1.1) rotate(90deg); }
+.promo-overlay .promo-close:focus-visible { outline: 3px solid #00b8ff; outline-offset: 2px; }
+.promo-overlay .promo-close::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+@media (max-width: 480px) { .promo-overlay .promo-close { top: -10px; right: -6px; width: 42px; height: 42px; } }
+@media (max-height: 560px) { .promo-overlay .promo-dialog { overflow: auto; } .promo-overlay .promo-close { top: 8px; right: 8px; } }
+
+/* Review photos: always perfect circles, whatever the source image shape (square, portrait or landscape) */
+.testimonials .tm-av { position: relative; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; }
+.testimonials .tm-av img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; border-radius: 50%; object-fit: cover; object-position: center; }
+.tm-avatar { position: relative; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; }
+.tm-avatar img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center; }

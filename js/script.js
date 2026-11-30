@@ -1334,6 +1334,33 @@
     return requestPromise;
   }
 
+  var writeContent = writeDialog.querySelector(".tm-modal-content");
+  var successPanel = writeDialog.querySelector("[data-review-success]");
+  var successTimer = null;
+  var SUCCESS_VISIBLE_MS = 5000;
+
+  /* Restore the form view (used whenever the write dialog is opened or closed). */
+  function resetWriteView() {
+    window.clearTimeout(successTimer);
+    successTimer = null;
+    writeContent.classList.remove("is-success");
+    form.hidden = false;
+    if (successPanel) successPanel.hidden = true;
+  }
+
+  /* After a confirmed submission: hide the form, show the message, close the dialog after 5 s (never reopens the form). */
+  function showReviewSuccess() {
+    form.hidden = true;
+    writeContent.classList.add("is-success");
+    if (successPanel) successPanel.hidden = false;
+    window.clearTimeout(successTimer);
+    successTimer = window.setTimeout(function () {
+      successTimer = null;
+      if (activeDialog === writeDialog) closeDialog(true);
+      resetWriteView();
+    }, SUCCESS_VISIBLE_MS);
+  }
+
   function openDialog(dialog, trigger) {
     closeDialog(false);
     opener = trigger;
@@ -1355,6 +1382,7 @@
     dialog.querySelector("[data-review-close]").focus();
     if (dialog === allDialog) refreshReviews(false);
     if (dialog === writeDialog) {
+      resetWriteView();
       setMessage(formMessage, "", "");
       setMessage(ratingError, "", "");
     }
@@ -1362,6 +1390,7 @@
 
   function closeDialog(restoreFocus) {
     if (!activeDialog) return;
+    if (activeDialog === writeDialog) { window.clearTimeout(successTimer); successTimer = null; }
     activeDialog.hidden = true;
     backdrop.hidden = true;
     activeDialog = null;
@@ -1506,8 +1535,9 @@
       form.reset();
       updateRating(0);
       setMessage(ratingError, "", "");
-      setMessage(formMessage, "Thank you! Your review was received and is pending approval. It will appear after it is published.", "success");
-      await refreshReviews(true);
+      setMessage(formMessage, "", "");
+      showReviewSuccess();
+      refreshReviews(true).catch(function () {});
     } catch (error) {
       var message = error.name === "AbortError"
         ? "The request timed out. Please try again; your review will not be duplicated."
