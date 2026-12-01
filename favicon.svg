@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="OdishaTech icon">
+  <defs>
+    <radialGradient id="navyBg" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#102f6e"/>
+      <stop offset="100%" stop-color="#07173d"/>
+    </radialGradient>
+    <linearGradient id="otGrad" x1="12%" y1="18%" x2="88%" y2="85%">
+      <stop offset="0%" stop-color="#53f3ff"/>
+      <stop offset="42%" stop-color="#179bff"/>
+      <stop offset="100%" stop-color="#0d47e8"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="18%" y1="15%" x2="88%" y2="85%">
+      <stop offset="0%" stop-color="#5ef5ff"/>
+      <stop offset="48%" stop-color="#168eff"/>
+      <stop offset="100%" stop-color="#0f47e6"/>
+    </linearGradient>
+    <mask id="globeMask">
+      <rect width="512" height="512" fill="#fff"/>
+      <!-- Knockout around pointer cursor for crisp separation -->
+      <path d="M277 221 L277 353 L309 326 L329 366 L354 353 L334 313 L374 307 Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round"/>
+    </mask>
+    <clipPath id="globeClip">
+      <circle cx="250" cy="236" r="95"/>
+    </clipPath>
+  </defs>
+
+  <!-- Contrasting deep navy circular badge (visible on both light and dark browser tabs) -->
+  <circle cx="256" cy="256" r="246" fill="url(#navyBg)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="6"/>
+
+  <g transform="translate(256 256) scale(0.92) translate(-256 -248)">
+    <!-- Distinctive OdishaTech cyan-to-blue O-ring crescent -->
+    <path fill="url(#otGrad)" d="
+      M 142 368
+      A 198 198 0 1 1 384 360
+      C 365 370 347 368 334 358
+      A 138 138 0 1 0 162 346
+      C 175 358 158 372 142 368 Z
+    "/>
+
+    <!-- Upper ocean wave -->
+    <path fill="url(#waveGrad)" d="
+      M 164 366
+      C 202 332, 248 334, 294 366
+      C 334 393, 376 392, 412 362
+      C 386 408, 336 420, 286 388
+      C 242 360, 200 358, 164 366 Z
+    "/>
+
+    <!-- Lower ocean wave -->
+    <path fill="url(#waveGrad)" d="
+      M 104 388
+      C 150 374, 202 382, 250 412
+      C 296 440, 340 442, 374 422
+      C 336 458, 268 468, 206 446
+      C 158 430, 122 408, 104 388 Z
+    "/>
+
+    <!-- White web globe inside the O -->
+    <g mask="url(#globeMask)">
+      <g clip-path="url(#globeClip)" fill="none" stroke="#ffffff" stroke-width="14">
+        <circle cx="250" cy="236" r="88"/>
+        <ellipse cx="250" cy="236" rx="44" ry="88"/>
+        <line x1="250" y1="146" x2="250" y2="326"/>
+        <line x1="160" y1="205" x2="340" y2="205"/>
+        <line x1="160" y1="267" x2="340" y2="267"/>
+      </g>
+    </g>
+
+    <!-- Crisp white pointer cursor -->
+    <path fill="#ffffff" d="M279 224 L279 348 L310 322 L330 361 L351 350 L331 311 L370 305 Z"/>
+  </g>
+</svg>

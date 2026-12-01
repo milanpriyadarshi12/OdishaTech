@@ -24,15 +24,6 @@
     if (image.complete && image.naturalWidth === 0) useFallback();
   });
 
-  document.querySelectorAll(".why-preview-image").forEach(function (image) {
-    var previewCard = image.closest(".why-preview-card");
-    function showPreviewFallback() {
-      if (previewCard) previewCard.classList.add("image-failed");
-    }
-    image.addEventListener("error", showPreviewFallback);
-    if (image.complete && image.naturalWidth === 0) showPreviewFallback();
-  });
-
   function setMenu(open) {
     if (!menuButton || !mobileMenu) return;
     menuButton.setAttribute("aria-expanded", String(open));
@@ -133,7 +124,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -25px 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px -1px 0px" });
     revealItems.forEach(function (item) { revealObserver.observe(item); });
   } else {
     revealItems.forEach(function (item) { item.classList.add("is-visible"); });
@@ -191,7 +182,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.6 });
+      }, { threshold: 0.01, rootMargin: "0px 0px -1px 0px" });
       whyObserver.observe(whySection.querySelector(".why-stat-grid") || whySection);
     }
   }
@@ -1572,14 +1563,16 @@
     if (Math.abs(distance) > 45) go(index + (distance < 0 ? 1 : -1), true, true);
   });
   viewport.addEventListener("pointercancel", function () { startX = null; });
-  root.addEventListener("mouseenter", function () {
-    hovering = true;
-    stopAutoplay();
-  });
-  root.addEventListener("mouseleave", function () {
-    hovering = false;
-    startAutoplay();
-  });
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    root.addEventListener("mouseenter", function () {
+      hovering = true;
+      stopAutoplay();
+    });
+    root.addEventListener("mouseleave", function () {
+      hovering = false;
+      startAutoplay();
+    });
+  }
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       stopAutoplay();
@@ -1646,11 +1639,12 @@
 (function () {
   var rows = document.querySelectorAll(".services .service-row");
   if (!rows.length) return;
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   function setActive(row) {
     rows.forEach(function (r) { r.classList.toggle("is-active", r === row); });
   }
   rows.forEach(function (row) {
-    row.addEventListener("mouseenter", function () { setActive(row); });
+    if (canHover) row.addEventListener("mouseenter", function () { setActive(row); });
     row.addEventListener("focusin", function () { setActive(row); });
   });
 })();
@@ -1661,42 +1655,6 @@ document.querySelectorAll("[data-ba]").forEach(function (ba) {
   ba.addEventListener("pointerdown", touched, { once: true });
   ba.addEventListener("keydown", touched, { once: true });
 });
-
-/* About section: copy Udyam number */
-(function () {
-  var copyBtn = document.getElementById("ab2-copyUdyamBtn");
-  var number = document.getElementById("ab2-udyamNumber");
-  var feedback = document.getElementById("ab2-copyFeedback");
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); document.body.removeChild(ta); resolve(); }
-      catch (err) { document.body.removeChild(ta); reject(err); }
-    });
-  }
-
-  if (copyBtn && number) {
-    copyBtn.addEventListener("click", function () {
-      var val = (number.textContent || "").trim();
-      if (!val) return;
-      copyText(val).then(function () {
-        if (feedback) feedback.textContent = "✓ Registration number copied!";
-        copyBtn.setAttribute("aria-label", "Registration number copied");
-      }).catch(function () {
-        if (feedback) feedback.textContent = "Unable to copy automatically";
-      }).then(function () {
-        setTimeout(function () {
-          if (feedback) feedback.textContent = "";
-          copyBtn.setAttribute("aria-label", "Copy Udyam registration number");
-        }, 2400);
-      });
-    });
-  }
-})();
 
 /* Back to top / logo "#top" links: header is fixed, so scroll the window itself */
 (function () {
