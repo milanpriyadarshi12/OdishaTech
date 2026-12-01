@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="OdishaTech icon">
   <defs>
-    <radialGradient id="navyBg" cx="42%" cy="35%" r="68%">
-      <stop offset="0%" stop-color="#102f6e"/>
-      <stop offset="100%" stop-color="#07173d"/>
-    </radialGradient>
     <linearGradient id="otGrad" x1="12%" y1="18%" x2="88%" y2="85%">
-      <stop offset="0%" stop-color="#53f3ff"/>
-      <stop offset="42%" stop-color="#179bff"/>
-      <stop offset="100%" stop-color="#0d47e8"/>
+      <stop offset="0%" stop-color="#00b4ff"/>
+      <stop offset="48%" stop-color="#0b74ff"/>
+      <stop offset="100%" stop-color="#0634c4"/>
     </linearGradient>
     <linearGradient id="waveGrad" x1="18%" y1="15%" x2="88%" y2="85%">
-      <stop offset="0%" stop-color="#5ef5ff"/>
-      <stop offset="48%" stop-color="#168eff"/>
-      <stop offset="100%" stop-color="#0f47e6"/>
+      <stop offset="0%" stop-color="#00c4ff"/>
+      <stop offset="50%" stop-color="#0b74ff"/>
+      <stop offset="100%" stop-color="#0634c4"/>
     </linearGradient>
     <mask id="globeMask">
       <rect width="512" height="512" fill="#fff"/>
@@ -24,8 +20,8 @@
     </clipPath>
   </defs>
 
-  <!-- Contrasting deep navy circular badge (visible on both light and dark browser tabs) -->
-  <circle cx="256" cy="256" r="246" fill="url(#navyBg)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="6"/>
+  <!-- Crisp light circular badge (visible on both light and dark browser tabs) -->
+  <circle cx="256" cy="256" r="244" fill="#ffffff" stroke="#c4dbf8" stroke-width="8"/>
 
   <g transform="translate(256 256) scale(0.92) translate(-256 -248)">
     <!-- Distinctive OdishaTech cyan-to-blue O-ring crescent -->
@@ -55,9 +51,9 @@
       C 158 430, 122 408, 104 388 Z
     "/>
 
-    <!-- White web globe inside the O -->
+    <!-- Deep navy web globe inside the O -->
     <g mask="url(#globeMask)">
-      <g clip-path="url(#globeClip)" fill="none" stroke="#ffffff" stroke-width="14">
+      <g clip-path="url(#globeClip)" fill="none" stroke="#011a44" stroke-width="14">
         <circle cx="250" cy="236" r="88"/>
         <ellipse cx="250" cy="236" rx="44" ry="88"/>
         <line x1="250" y1="146" x2="250" y2="326"/>
@@ -66,7 +62,7 @@
       </g>
     </g>
 
-    <!-- Crisp white pointer cursor -->
-    <path fill="#ffffff" d="M279 224 L279 348 L310 322 L330 361 L351 350 L331 311 L370 305 Z"/>
+    <!-- Crisp deep navy pointer cursor -->
+    <path fill="#011a44" d="M279 224 L279 348 L310 322 L330 361 L351 350 L331 311 L370 305 Z"/>
   </g>
 </svg>
