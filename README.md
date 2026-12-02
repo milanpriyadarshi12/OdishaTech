@@ -187,7 +187,7 @@ Do not use fake addresses, fabricated reviews, or misleading business informatio
 - The hero image is eager-loaded and prioritized, with a matching responsive preload; below-the-fold images use lazy loading and asynchronous decoding where appropriate.
 - The promotional banner is served as responsive 480, 960, and 1280 pixel WebP images, with a JPEG fallback. The largest WebP is 116 KB versus 2.09 MB for the original PNG.
 - The MSME logo uses responsive WebP sources and a 920-pixel PNG fallback (274 KB versus 1.69 MB for the original fallback).
-- The featured service photo uses responsive 360, 480, 640, and 960 pixel WebP files while retaining the original as its high-resolution source. Header logos use 180-, 300-, and 600-pixel WebP variants; the two resizable third-party avatars request 112-pixel images instead of 740-pixel images.
+- The hero laptop and featured service sections use `hero-laptop.webp` and `image-featured.webp` directly. The navigation uses the original transparent `odishatech-logo-transparent.png` directly; this 1.08 MB PNG is larger than the responsive WebP logo variants. The two resizable third-party avatars request 112-pixel images instead of 740-pixel images.
 - The review endpoint loads independently of page rendering, uses a short session cache, and handles transient failures with a bounded retry.
 - The primary content remains visible if JavaScript or `IntersectionObserver` is unavailable; animations honor `prefers-reduced-motion`.
 - The workflow animation caches its layout measurements between resize, load, and font updates instead of repeatedly measuring cards during scroll. Programmatic scrolling uses the broadly supported `auto` behavior.

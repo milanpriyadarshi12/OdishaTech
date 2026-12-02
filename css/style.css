@@ -827,8 +827,11 @@ h1,h2,h3,p { margin-top: 0; }
 }
 @media (max-width: 991px) {
   .site-header { padding:7px 20px; }.nav-shell { min-height:50px;padding:5px 12px 5px 15px; }.brand { width:140px; }
-  .desktop-links,.nav-cta { display:none; }.menu-toggle { position:relative;z-index:3;width:42px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer; }.menu-toggle span { display:block;width:30px;height:2px;transform-origin:left center;background:#1597db;transition:transform .3s var(--ease),opacity .2s; }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform:translate(4px,-2px) rotate(45deg); }.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0;transform:scaleX(.2); }.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform:translate(4px,2px) rotate(-45deg); }
+  .desktop-links,.nav-cta { display:none; }.menu-toggle { position:relative;z-index:3;width:42px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer; }.menu-toggle span { display:block;width:30px;height:2px;-webkit-transform-origin:center;transform-origin:center;background:#1597db;-webkit-transition:-webkit-transform .3s var(--ease),opacity .2s;transition:transform .3s var(--ease),opacity .2s;animation:menuBtn 400ms ease-in-out alternate infinite; }
+  .menu-toggle span:nth-child(2) { animation-delay:150ms; }.menu-toggle span:nth-child(3) { animation-delay:300ms; }
+  @keyframes menuBtn { from { transform:scaleX(1); } to { transform:scaleX(.5); } }
+  .menu-toggle[aria-expanded="true"] span { animation:none; }
+  .menu-toggle[aria-expanded="true"] span:first-child { -webkit-transform:translateY(8px) rotate(45deg);transform:translateY(8px) rotate(45deg); }.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0;-webkit-transform:scaleX(.2);transform:scaleX(.2); }.menu-toggle[aria-expanded="true"] span:nth-child(3) { -webkit-transform:translateY(-8px) rotate(-45deg);transform:translateY(-8px) rotate(-45deg); }
   .mobile-menu { display:block;position:fixed;inset:0;z-index:2;padding:91px 22px 24px;background:rgba(246,250,255,.985);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;overflow:auto; }.mobile-menu.is-open { opacity:1;visibility:visible;transform:translateY(0); }.mobile-menu-inner { width:min(600px,100%);margin:0 auto;border-top:1px solid #dbe7f4; }.mobile-menu-inner > a:not(.mobile-menu-cta) { min-height:59px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe7f4;color:#1f3859;font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:-.04em; }.mobile-menu-inner > a span { color:#8aa4c1;font-size:9px;letter-spacing:.12em; }.mobile-menu-cta { margin-top:20px;min-height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 17px;background:var(--blue);border-radius:6px;color:#fff;font-size:13px;font-weight:700; }.mobile-menu-cta span { font-size:18px; }
   .hero-reference { padding:104px 0 32px; }
   .hero-reference-grid { gap:22px; }
@@ -850,7 +853,7 @@ h1,h2,h3,p { margin-top: 0; }
   .hero-reference-grid { gap:0; }
   .hero-reference-copy { display:contents; }
   .hero-reference-copy > * { min-width:0; max-width:100%; }
-  .hero-reference-pill { order:1; margin-bottom:12px; }
+  .hero-reference-pill { order:1; justify-self:start; width:max-content; max-width:100%; margin-bottom:12px; }
   .hero-reference-title { order:2; font-size:clamp(36px,10vw,48px); }
   .hero-reference-description { order:3; }
   .hero-reference-tagline { order:4; margin-bottom:14px; font-size:13px; }
@@ -2188,6 +2191,18 @@ svg.wa-icon{fill:currentColor!important;stroke:none!important}
 
 @media (max-width: 991.98px), (pointer: coarse) {
   .site-header { padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
+  .site-header.is-scrolled { padding-top: calc(3px + env(safe-area-inset-top, 0px)); }
+  .site-header.is-scrolled .nav-shell {
+    min-height: 44px;
+    padding-block: 2px;
+    background: rgba(255,255,255,.9);
+    border-color: rgba(112,151,199,.62);
+    box-shadow: 0 10px 28px rgba(32,70,120,.19);
+    -webkit-backdrop-filter: saturate(170%) blur(14px);
+    backdrop-filter: saturate(170%) blur(14px);
+  }
+  .site-header.is-scrolled .brand { width: 128px; }
+  .site-header.is-scrolled .menu-toggle { width: 40px; height: 40px; }
   .mobile-menu {
     padding-top: calc(80px + env(safe-area-inset-top, 0px));
     padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
