@@ -120,26 +120,22 @@
     var revealObserver = new IntersectionObserver(function (entries, observer) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
+          entry.target.classList.remove("is-pending");
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.01, rootMargin: "0px 0px -1px 0px" });
-    revealItems.forEach(function (item) { revealObserver.observe(item); });
+    revealItems.forEach(function (item) {
+      if (item.getBoundingClientRect().top < window.innerHeight + 80) {
+        item.classList.add("is-visible");
+      } else {
+        item.classList.add("is-pending");
+      }
+      revealObserver.observe(item);
+    });
   } else {
     revealItems.forEach(function (item) { item.classList.add("is-visible"); });
-  }
-
-  // MSME card: if the official logo file is not added yet, show a plain text label instead of a broken image.
-  var msmeLogo = document.querySelector(".msme-logo");
-  if (msmeLogo) {
-    var showMsmeFallback = function () {
-      var fallback = document.querySelector(".msme-logo-fallback");
-      msmeLogo.hidden = true;
-      if (fallback) { fallback.hidden = false; }
-    };
-    msmeLogo.addEventListener("error", showMsmeFallback);
-    if (msmeLogo.complete && msmeLogo.naturalWidth === 0 && msmeLogo.getAttribute("src")) { showMsmeFallback(); }
   }
 
   var whySection = document.querySelector(".why");
@@ -428,7 +424,7 @@
     ].join("\n");
 
     whatsappLink.href = "https://wa.me/917064331920?text=" + encodeURIComponent(callbackMessage);
-    emailLink.href = "mailto:odishaatech.support@gmail.com?subject=" +
+    emailLink.href = "mailto:odishatech.support@gmail.com?subject=" +
       encodeURIComponent("Callback Request – OdishaTech") + "&body=" + encodeURIComponent(emailBody);
     form.hidden = true;
     success.hidden = false;
@@ -444,23 +440,8 @@
   var dialog = document.querySelector("[data-promo-dialog]");
   var closeButton = document.querySelector("[data-promo-close]");
   var cta = document.querySelector("[data-promo-cta]");
-  var banner = document.querySelector("[data-promo-banner]");
-  var bannerFallback = document.querySelector("[data-promo-banner-fallback]");
-  var bannerWrap = banner && banner.parentElement;
   var closeTimer = 0;
   if (!overlay || !dialog || !closeButton) return;
-
-  if (banner && bannerFallback) {
-    function updateBannerFallback() {
-      var hasImage = banner.complete && banner.naturalWidth > 0;
-      banner.hidden = !hasImage;
-      bannerFallback.hidden = hasImage;
-      if (bannerWrap) bannerWrap.classList.toggle("has-fallback", !hasImage);
-    }
-    banner.addEventListener("load", updateBannerFallback);
-    banner.addEventListener("error", updateBannerFallback);
-    if (banner.complete) updateBannerFallback();
-  }
 
   function closePromo() {
     window.clearTimeout(closeTimer);
@@ -773,35 +754,34 @@
   function autoTick(now) {
     var dt = Math.min(64, now - autoLast);
     autoLast = now;
-    window.scrollBy({ top: AUTO_SPEED * dt / 1000, behavior: "instant" });
+    window.scrollBy({ top: AUTO_SPEED * dt / 1000, behavior: "auto" });
     if (progressFromScroll() >= 1) { stopAuto(); return; }
     autoFrame = window.requestAnimationFrame(autoTick);
   }
   function startAuto() {
     if (reducedMotion.matches) { scrollToProgress(1); return; }
-    if (progressFromScroll() >= .995) window.scrollTo({ top: isPinned() ? runwayTop() : window.pageYOffset, behavior: "instant" });
+    if (progressFromScroll() >= .995) window.scrollTo({ top: isPinned() ? runwayTop() : window.pageYOffset, behavior: "auto" });
     AUTO_SPEED = isPinned() ? Math.max(320, PIN_END * runwayRange() / 8) : 420;
     setAutoUi(true);
     autoLast = performance.now();
     autoFrame = window.requestAnimationFrame(autoTick);
   }
   function toggleAuto() { if (autoplaying) stopAuto(); else startAuto(); }
+  var pendingAuto = false;
   ["wheel", "touchstart", "keydown"].forEach(function (type) {
-    window.addEventListener(type, function () { if (autoplaying) stopAuto(); }, { passive: true });
+    window.addEventListener(type, function () {
+      pendingAuto = false;
+      if (autoplaying) stopAuto();
+    }, { passive: true });
   });
 
   replayButton.addEventListener("click", toggleAuto);
   if (startNode) startNode.addEventListener("click", function () {
     stopAuto();
-    scrollTopOfJourney("instant");
+    scrollTopOfJourney("auto");
     startAuto();
   });
   /* "Watch how it works" (Who We Build For section): jump to the journey, then auto-play it. */
-  var pendingAuto = false;
-  function cancelPending() { pendingAuto = false; }
-  ["wheel", "touchstart", "keydown"].forEach(function (type) {
-    window.addEventListener(type, cancelPending, { passive: true });
-  });
   document.querySelectorAll("[data-watch-process]").forEach(function (link) {
     link.addEventListener("click", function (event) {
       event.preventDefault();
@@ -918,6 +898,8 @@
 
   var CACHE_MAX_AGE = 120000;
   var REFRESH_INTERVAL = 120000;
+  var REVIEW_REQUEST_TIMEOUT = 10000;
+  var REVIEW_RETRY_DELAY = 800;
   var CACHE_KEY = "odishatech:published-reviews:v1:";
   var section = document.querySelector("#testimonials");
   var root = section && section.querySelector("[data-tm]");
@@ -1108,7 +1090,7 @@
 
   function normalizeReviews(data) {
     if (!data || !Array.isArray(data.reviews)) throw new Error("The review service returned an invalid response.");
-    return data.reviews.filter(function (review) {
+    var normalized = data.reviews.filter(function (review) {
       var status = review && String(review.status || "").trim().toLowerCase();
       return review && (!status || status === "published");
     }).map(function (review) {
@@ -1121,6 +1103,14 @@
       var photo = String(review.photo || review.image || "").trim();
       return { name: name, rating: rating, review: text, date: new Date(date).toISOString(), photo: /^https:\/\//i.test(photo) ? photo : "" };
     }).filter(Boolean);
+
+    var seen = Object.create(null);
+    return normalized.filter(function (review) {
+      var key = JSON.stringify([review.name.toLowerCase(), review.rating, review.review, review.date]);
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
   }
 
   function sameReviews(first, second) {
@@ -1210,6 +1200,7 @@
 
     /* The slider shows at most 5 reviews; "Show all reviews" lists every one. */
     var featuredReviews = reviews.slice(0, 5);
+    var featuredFragment = document.createDocumentFragment();
     featuredReviews.forEach(function (review, reviewIndex) {
       var slide = document.createElement("div");
       slide.className = "tm-slide";
@@ -1217,15 +1208,18 @@
       slide.setAttribute("aria-roledescription", "slide");
       slide.setAttribute("aria-label", "Review " + (reviewIndex + 1) + " of " + featuredReviews.length);
       slide.appendChild(buildCard(review));
-      track.appendChild(slide);
+      featuredFragment.appendChild(slide);
       slides.push(slide);
     });
+    track.appendChild(featuredFragment);
 
+    var listFragment = document.createDocumentFragment();
     reviews.forEach(function (review) {
       var item = document.createElement("li");
       item.appendChild(buildCard(review));
-      list.appendChild(item);
+      listFragment.appendChild(item);
     });
+    list.appendChild(listFragment);
 
     buildAvatars();
     setReviewState("success");
@@ -1271,6 +1265,64 @@
     }, REFRESH_INTERVAL);
   }
 
+  function fetchReviewsAttempt() {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timedOut = false;
+    requestController = controller;
+    var timeout = window.setTimeout(function () {
+      timedOut = true;
+      if (controller) controller.abort();
+    }, REVIEW_REQUEST_TIMEOUT);
+
+    return fetch(endpointUrl("reviews"), {
+      method: "GET",
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      if (!response.ok) {
+        var error = new Error("The review service could not be reached. Please try again.");
+        error.retryable = response.status === 429 || response.status >= 500;
+        throw error;
+      }
+      return response.json();
+    }).then(function (data) {
+      if (!data || (data.ok !== true && data.success !== true)) {
+        throw new Error(data && data.error ? data.error : "Unable to load reviews.");
+      }
+      return normalizeReviews(data);
+    }).catch(function (error) {
+      if (timedOut) {
+        var timeoutError = new Error("The review service timed out.");
+        timeoutError.retryable = true;
+        throw timeoutError;
+      }
+      throw error;
+    }).then(function (result) {
+      window.clearTimeout(timeout);
+      if (requestController === controller) requestController = null;
+      return result;
+    }, function (error) {
+      window.clearTimeout(timeout);
+      if (requestController === controller) requestController = null;
+      throw error;
+    });
+  }
+
+  function fetchReviewsWithRetry(attempt) {
+    return fetchReviewsAttempt().catch(function (error) {
+      var canRetry = error && (error.retryable || error.name === "TypeError");
+      if (attempt > 0 || !canRetry || document.hidden || (!sectionNear && activeDialog !== allDialog)) {
+        throw error;
+      }
+      return new Promise(function (resolve) {
+        window.setTimeout(resolve, REVIEW_RETRY_DELAY);
+      }).then(function () {
+        if (document.hidden || (!sectionNear && activeDialog !== allDialog)) throw error;
+        return fetchReviewsWithRetry(attempt + 1);
+      });
+    });
+  }
+
   function refreshReviews(force) {
     if (!GOOGLE_REVIEWS_ENDPOINT) {
       skeleton.hidden = true;
@@ -1286,19 +1338,7 @@
     if (!reviews.length) setReviewState("loading");
     if (listMessage && activeDialog === allDialog && !reviews.length) setMessage(listMessage, "Loading published reviews…", "");
 
-    requestController = new AbortController();
-    requestPromise = fetch(endpointUrl("reviews"), {
-      method: "GET",
-      cache: "no-store",
-      signal: requestController.signal
-    }).then(function (response) {
-      if (!response.ok) throw new Error("The review service could not be reached. Please try again.");
-      return response.json();
-    }).then(function (data) {
-      if (!data || (data.ok !== true && data.success !== true)) {
-        throw new Error(data && data.error ? data.error : "Unable to load reviews.");
-      }
-      var latestReviews = normalizeReviews(data);
+    requestPromise = fetchReviewsWithRetry(0).then(function (latestReviews) {
       if (!sameReviews(reviews, latestReviews)) {
         reviews = latestReviews;
         renderReviews();
@@ -1619,7 +1659,7 @@
   }
 
   if ("IntersectionObserver" in window) {
-    intersectionObserver = new IntersectionObserver(onSectionVisibility, { rootMargin: "400px 0px" });
+    intersectionObserver = new IntersectionObserver(onSectionVisibility, { rootMargin: "800px 0px" });
     intersectionObserver.observe(section);
   } else {
     sectionNear = true;
@@ -1630,7 +1670,7 @@
     stopAutoplay();
     window.clearTimeout(refreshTimer);
     window.clearTimeout(resizeTimer);
-    if (requestController) requestController.abort();
+    if (requestController && typeof requestController.abort === "function") requestController.abort();
     if (intersectionObserver) intersectionObserver.disconnect();
   }, { once: true });
 }());

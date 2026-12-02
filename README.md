@@ -54,6 +54,8 @@ The contact form uses EmailJS to send project enquiries directly to the OdishaTe
 - Displays success and error messages.
 - Does not require a custom backend server.
 
+The customer-facing OdishaTech contact address is `odishatech.support@gmail.com`. The recipient for the enquiry template and the customer auto-reply are configured in the EmailJS dashboard; keep the enquiry recipient set to this business address and the auto-reply addressed to the submitted customer email.
+
 ### Configuration
 
 The website uses the following EmailJS identifiers:
@@ -72,8 +74,8 @@ The review section uses Google Apps Script as its backend.
 
 ### Functionality
 
-- Loads reviews asynchronously.
-- Caches successful results in session storage for up to two minutes.
+- Loads reviews asynchronously when the section is approaching the viewport; review loading never blocks the rest of the page.
+- Uses a two-minute session cache, updates it from the live endpoint, deduplicates identical records, and makes one bounded retry for transient failures or timeouts.
 - Displays reviews in a responsive carousel.
 - Supports a View All Reviews option.
 - Stores new submissions as Pending for approval.
@@ -82,6 +84,8 @@ The review section uses Google Apps Script as its backend.
 Update the review endpoint in the website configuration if the deployment URL changes.
 
 Google Apps Script handles review storage and retrieval. No private credentials should be included in the frontend.
+
+The checked-in Apps Script source still has a placeholder spreadsheet ID. Replace it with the real sheet ID in the Apps Script project before deploying that source; the currently configured public review endpoint was checked and returned published review data.
 
 ## 6. SEO Implementation
 
@@ -98,6 +102,7 @@ SEO improvements have been added to help search engines understand OdishaTech's 
 - Image alt text.
 - Internal links to location-specific pages.
 - Lazy loading for selected below-the-fold images.
+- Root-level favicon files and an Apple touch icon.
 - Structured data using JSON-LD.
 
 ### Structured data
@@ -144,9 +149,10 @@ New district pages should be created only when useful, unique, and accurate loca
 - `robots.txt` – Provides crawling instructions.
 - `sitemap.xml` – Lists the website pages for search engine discovery.
 - `assets/images/og-image.png` – Social sharing image.
-- `assets/images/favicon-48.png` – Browser favicon.
-- `assets/images/favicon-512.png` – High-resolution favicon.
-- `assets/images/apple-touch-icon.png` – Apple device icon.
+- `favicon-48.png` – 48 × 48 browser favicon referenced by the site pages.
+- `favicon-192.png` – High-resolution browser/app icon.
+- `favicon.ico` – Multi-size 16 × 16, 32 × 32, and 48 × 48 browser icon.
+- `apple-touch-icon.png` – 180 × 180 Apple device icon.
 
 ## 7. Google Search Console Setup
 
@@ -178,16 +184,13 @@ Do not use fake addresses, fabricated reviews, or misleading business informatio
 
 ## 9. Performance Improvements
 
-Recommended future improvements:
+- The hero image is eager-loaded and prioritized; below-the-fold images use lazy loading and asynchronous decoding where appropriate.
+- The hero is served in responsive WebP sizes with a JPEG fallback; the large MSME logo uses responsive WebP with the original PNG as a fallback.
+- The review endpoint loads independently of page rendering, uses a short session cache, and handles transient failures with a bounded retry.
+- The primary content remains visible if JavaScript or `IntersectionObserver` is unavailable; animations honor `prefers-reduced-motion`.
+- The existing image set already uses WebP for suitable photographic assets. Further compression or format changes should be checked visually before replacing source files.
 
-- Compress large images.
-- Prefer WebP or AVIF image formats.
-- Host important images locally instead of relying on external image websites.
-- Optimize the hero image to improve Largest Contentful Paint (LCP).
-- Reduce unnecessary CSS and JavaScript.
-- Test mobile performance using Google PageSpeed Insights.
-
-Test at: https://pagespeed.web.dev/
+Test deployed performance using Google PageSpeed Insights at https://pagespeed.web.dev/. No Core Web Vitals score is claimed without a deployed measurement.
 
 ## 10. Future SEO Roadmap
 

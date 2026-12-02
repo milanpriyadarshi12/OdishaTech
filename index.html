@@ -23,7 +23,9 @@
   <meta name="twitter:title" content="Website Development in Puri &amp; Bhubaneswar | OdishaTech">
   <meta name="twitter:description" content="OdishaTech provides affordable website design, development and digital solutions in Puri, Bhubaneswar and across Odisha. Get responsive, SEO-friendly websites for your business.">
   <meta name="twitter:image" content="https://odishatech.in/assets/images/og-image.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <script type="application/ld+json">
 {
@@ -45,7 +47,7 @@
         "height": 793
       },
       "image": "https://odishatech.in/assets/images/og-image.png",
-      "email": "odishaatech.support@gmail.com",
+      "email": "odishatech.support@gmail.com",
       "telephone": "+91-7064331920",
       "slogan": "Affordable Websites. Powerful Digital Presence.",
       "sameAs": [
@@ -69,9 +71,9 @@
       "name": "OdishaTech",
       "url": "https://odishatech.in/",
       "image": "https://odishatech.in/assets/images/og-image.png",
-      "email": "odishaatech.support@gmail.com",
+      "email": "odishatech.support@gmail.com",
       "telephone": "+91-7064331920",
-      "priceRange": "₹2,999 - ₹14,999+",
+      "priceRange": "₹3,999 - ₹19,999+",
       "description": "OdishaTech provides professional website design and development, e-commerce websites, SEO services, custom web applications and digital solutions in Puri, Bhubaneswar and across Odisha.",
       "parentOrganization": {
         "@id": "https://odishatech.in/#organization"
@@ -325,7 +327,10 @@
               <div class="hl-screen">
                 <span class="hl-cam" aria-hidden="true"></span>
                 <div class="hl-browser">
-                  <img class="hl-bg hl-screen-image" src="assets/images/hero-laptop.webp" alt="OdishaTech custom boutique hotel website design preview on laptop" width="1586" height="992" loading="eager" fetchpriority="high" decoding="async">
+                  <picture class="hl-bg">
+                    <source type="image/webp" srcset="assets/images/hero-laptop-640.webp 640w, assets/images/hero-laptop-1080.webp 1080w, assets/images/hero-laptop.webp 1586w" sizes="(max-width: 760px) calc(100vw - 48px), 560px">
+                    <img class="hl-screen-image" src="assets/images/hero-laptop-fallback.jpg" alt="OdishaTech custom boutique hotel website design preview on laptop" width="1586" height="992" loading="eager" fetchpriority="high" decoding="async">
+                  </picture>
                 </div>
               </div>
               <div class="hl-base" aria-hidden="true"><span></span></div>
@@ -451,7 +456,7 @@
         </div>
 
         <a 
-          href="#all-projects" 
+          href="#work"
           onclick="openProjectModal('archive', event)"
           class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200/90 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 transition-all whitespace-nowrap group shadow-2xs"
         >
@@ -1231,6 +1236,7 @@
                 <img
                   src="https://i.pinimg.com/1200x/61/85/04/618504a670c084f7269dbf7ecd57ecba.jpg"
                   alt="Modern dental clinic"
+                  width="1200" height="900"
                   class="ot-w-full ot-h-full ot-object-cover group-hover:ot-scale-105 ot-transition-transform ot-duration-500 ot-ease-out" loading="lazy" decoding="async"
                 />
 
@@ -1263,6 +1269,7 @@
                 <img
                   src="https://i.pinimg.com/736x/8d/4c/b8/8d4cb8c61d766e6ca205477c9a1e6786.jpg"
                   alt="Modern villa interior"
+                  width="1200" height="750"
                   class="ot-w-full ot-h-full ot-object-cover group-hover:ot-scale-105 ot-transition-transform ot-duration-500 ot-ease-out" loading="lazy" decoding="async"
                 />
 
@@ -1300,6 +1307,7 @@
                 <img
                   src="https://i.pinimg.com/1200x/b8/35/f2/b835f29ca27fb622af05d1fe948d10dc.jpg"
                   alt="Gourmet food bowl"
+                  width="1200" height="750"
                   class="ot-w-full ot-h-full ot-object-cover group-hover:ot-scale-105 ot-transition-transform ot-duration-500 ot-ease-out" loading="lazy" decoding="async"
                 />
 
@@ -1332,6 +1340,7 @@
                 <img
                   src="https://i.pinimg.com/1200x/61/f0/92/61f092139bf621596b62c0912e023a4a.jpg"
                   alt="Classroom and students"
+                  width="1200" height="900"
                   class="ot-w-full ot-h-full ot-object-cover group-hover:ot-scale-105 ot-transition-transform ot-duration-500 ot-ease-out" loading="lazy" decoding="async"
                 />
 
@@ -1764,7 +1773,7 @@
             <article class="pricing-card">
               <div class="pricing-card-heading">
                 <h3>STARTER</h3>
-                <p class="pricing-price"><span>₹2,999</span><small>/ project</small></p>
+                <p class="pricing-price"><span>₹3,999</span><small>/ project</small></p>
               </div>
               <hr>
               <ul class="pricing-features">
@@ -1786,12 +1795,12 @@
                 <li><span>Database Integration</span><b class="is-unavailable" aria-label="Not included">–</b></li>
                 <li><span>Free Support</span><b>7 Days</b></li>
               </ul>
-              <a class="button button-primary pricing-cta" href="#contact-form" data-package="STARTER" data-price="₹2,999">Get Started <span>→</span></a>
+              <a class="button button-primary pricing-cta" href="#contact-form" data-package="STARTER" data-price="₹3,999">Get Started <span>→</span></a>
             </article>
             <article class="pricing-card">
               <div class="pricing-card-heading">
                 <h3>BUSINESS</h3>
-                <p class="pricing-price"><span>₹4,999</span><small>/ project</small></p>
+                <p class="pricing-price"><span>₹5,999</span><small>/ project</small></p>
               </div>
               <hr>
               <ul class="pricing-features">
@@ -1813,7 +1822,7 @@
                 <li><span>Database Integration</span><b class="is-unavailable" aria-label="Not included">–</b></li>
                 <li><span>Free Support</span><b>15 Days</b></li>
               </ul>
-              <a class="button button-primary pricing-cta" href="#contact-form" data-package="BUSINESS" data-price="₹4,999">Get Started <span>→</span></a>
+              <a class="button button-primary pricing-cta" href="#contact-form" data-package="BUSINESS" data-price="₹5,999">Get Started <span>→</span></a>
             </article>
             <article class="pricing-card pricing-card-recommended">
               <span class="pricing-badge">RECOMMENDED</span>
@@ -1846,7 +1855,7 @@
             <article class="pricing-card pricing-card-premium">
               <div class="pricing-card-heading">
                 <h3>PREMIUM</h3>
-                <p class="pricing-price"><span>₹14,999</span><small>/ project</small></p>
+                <p class="pricing-price"><span>₹19,999</span><small>/ project</small></p>
               </div>
               <hr>
               <ul class="pricing-features">
@@ -1868,7 +1877,7 @@
                 <li><span>Database Integration</span><b class="is-included" aria-label="Included">✓</b></li>
                 <li><span>Free Support</span><b>45 Days</b></li>
               </ul>
-              <a class="button button-primary pricing-cta" href="#contact-form" data-package="PREMIUM" data-price="₹14,999">Get Started <span>→</span></a>
+              <a class="button button-primary pricing-cta" href="#contact-form" data-package="PREMIUM" data-price="₹19,999">Get Started <span>→</span></a>
             </article>
           </div>
         </div>
@@ -1983,7 +1992,10 @@
         </div>
 
         <div class="ab2-logo-panel">
-          <img class="ab2-msme-logo" src="assets/images/msme.png" alt="Ministry of MSME, Government of India" width="1600" height="535">
+          <picture>
+            <source type="image/webp" srcset="assets/images/msme-460.webp 460w, assets/images/msme-920.webp 920w" sizes="(max-width: 640px) calc(100vw - 72px), 460px">
+            <img class="ab2-msme-logo" src="assets/images/msme.png" alt="Ministry of MSME, Government of India" width="2170" height="725" loading="lazy" decoding="async">
+          </picture>
         </div>
 
         <div class="ab2-brand-name">OdishaTech</div>
@@ -2146,7 +2158,7 @@
             <span class="contact-label"><i aria-hidden="true"></i>LET’S BUILD SOMETHING GREAT</span>
             <h2 class="contact-title">Your next <em>big idea</em> starts here.</h2>
             <a class="contact-method contact-wa" href="https://wa.me/917064331920" target="_blank" rel="noopener noreferrer"><span class="contact-method-icon"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.508 0-9.984 4.477-9.984 9.984 0 1.761.458 3.479 1.328 5.001l-1.375 5.015 5.141-1.348c1.468.802 3.125 1.229 4.89 1.229 5.508 0 9.984-4.477 9.984-9.984 0-5.508-4.476-9.984-9.984-9.984zm5.789 14.167c-.242.678-1.408 1.297-1.953 1.379-.523.078-1.205.111-3.666-.889-2.906-1.182-4.781-4.148-4.928-4.34-.143-.191-1.182-1.572-1.182-2.999 0-1.427.747-2.128 1.011-2.417.265-.289.578-.362.771-.362.193 0 .386.002.554.011.181.01.422-.069.66.505.242.585.828 2.02.9 2.167.073.146.121.319.024.512-.096.193-.145.313-.289.482-.144.169-.304.377-.435.506-.145.143-.296.299-.127.588.169.289.75 1.238 1.611 2.003 1.107.986 2.04 1.292 2.33 1.436.289.145.458.121.627-.072.169-.193.723-.843.916-1.132.193-.289.386-.241.651-.145.265.096 1.687.795 1.976.94.289.145.482.217.554.337.073.121.073.702-.169 1.38z"/></svg></span><span><small>WHATSAPP</small><b>+91 7064331920</b></span><span class="method-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
-            <a class="contact-method contact-mail" href="mailto:odishaatech.support@gmail.com"><span class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><small>EMAIL</small><b>odishaatech.support@gmail.com</b></span><span class="method-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+            <a class="contact-method contact-mail" href="mailto:odishatech.support@gmail.com"><span class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><small>EMAIL</small><b>odishatech.support@gmail.com</b></span><span class="method-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
             <a class="contact-method contact-ig" href="https://www.instagram.com/odishaatech/" target="_blank" rel="noopener noreferrer"><span class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span><span><small>INSTAGRAM</small><b>@odishaatech</b></span><span class="method-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
             <div class="contact-note"><span class="note-quote" aria-hidden="true">“</span><span>Every project begins with a conversation.<br>No pressure, just a place to start.</span></div>
             <div class="contact-art"><img class="contact-handshake" src="assets/images/handshake.webp" alt="OdishaTech client partnership handshake illustration" width="2172" height="724" loading="lazy" decoding="async"></div>
@@ -2159,7 +2171,7 @@
             </div><div class="form-row"><div class="field"><label for="contact-email">Email address <i>*</i></label><input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"></div>
             <div class="field"><label for="contact-phone">Phone number <span>(optional)</span></label><input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91 00000 00000"></div>
             </div><div class="form-row"><div class="field"><label for="website-type">What kind of website do you need? <i>*</i></label><div class="select-wrap"><select id="website-type" name="type" required><option value="" selected disabled>Select a website type</option><option>Business website</option><option>E-commerce website</option><option>Restaurant or café</option><option>Clinic or healthcare</option><option>Salon, spa or wellness</option><option>Hotel or hospitality</option><option>Portfolio or personal website</option><option>Landing page</option><option>Website redesign</option><option>Web application</option><option>Not sure yet</option><option>Something else</option></select><span aria-hidden="true">⌄</span></div></div>
-            <div class="field"><label for="selected-package">Selected package <span>(optional)</span></label><div class="select-wrap"><select id="selected-package" name="package"><option value="">Choose a package (optional)</option><option>STARTER — ₹2,999</option><option>BUSINESS — ₹4,999</option><option>PROFESSIONAL — ₹8,999</option><option>PREMIUM — ₹14,999</option></select><span aria-hidden="true">⌄</span></div></div>
+            <div class="field"><label for="selected-package">Selected package <span>(optional)</span></label><div class="select-wrap"><select id="selected-package" name="package"><option value="">Choose a package (optional)</option><option>STARTER — ₹3,999</option><option>BUSINESS — ₹5,999</option><option>PROFESSIONAL — ₹8,999</option><option>PREMIUM — ₹19,999</option></select><span aria-hidden="true">⌄</span></div></div>
             </div>
             <div class="field field-full"><label for="requirements">A little about your project <i>*</i></label><textarea id="requirements" name="requirements" rows="4" required placeholder="What would you like your website to help you do?"></textarea></div>
             <p class="form-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Your details are sent securely to our team and used only to reply to your enquiry.</span></p>
@@ -2186,7 +2198,7 @@
             <div class="ft2-social">
               <a href="https://www.instagram.com/odishaatech/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
               <a href="https://wa.me/917064331920" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="wa-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.508 0-9.984 4.477-9.984 9.984 0 1.761.458 3.479 1.328 5.001l-1.375 5.015 5.141-1.348c1.468.802 3.125 1.229 4.89 1.229 5.508 0 9.984-4.477 9.984-9.984 0-5.508-4.476-9.984-9.984-9.984zm5.789 14.167c-.242.678-1.408 1.297-1.953 1.379-.523.078-1.205.111-3.666-.889-2.906-1.182-4.781-4.148-4.928-4.34-.143-.191-1.182-1.572-1.182-2.999 0-1.427.747-2.128 1.011-2.417.265-.289.578-.362.771-.362.193 0 .386.002.554.011.181.01.422-.069.66.505.242.585.828 2.02.9 2.167.073.146.121.319.024.512-.096.193-.145.313-.289.482-.144.169-.304.377-.435.506-.145.143-.296.299-.127.588.169.289.75 1.238 1.611 2.003 1.107.986 2.04 1.292 2.33 1.436.289.145.458.121.627-.072.169-.193.723-.843.916-1.132.193-.289.386-.241.651-.145.265.096 1.687.795 1.976.94.289.145.482.217.554.337.073.121.073.702-.169 1.38z"/></svg></a>
-              <a href="mailto:odishaatech.support@gmail.com" aria-label="Email OdishaTech"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+              <a href="mailto:odishatech.support@gmail.com" aria-label="Email OdishaTech"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
             </div>
           </div>
         </div>
@@ -2222,7 +2234,7 @@
               <p class="ft2-kicker">Have a project in mind?</p>
               <h4>Let’s build something great together.</h4>
               <ul class="ft2-info">
-                <li><a href="mailto:odishaatech.support@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>odishaatech.support@gmail.com</span></a></li>
+                <li><a href="mailto:odishatech.support@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>odishatech.support@gmail.com</span></a></li>
                 <li><span class="ft2-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Odisha, India</span></span></li>
               </ul>
               <div class="ft2-actions"><a class="ft2-cta" href="#contact-form">Start Your Project <b aria-hidden="true">→</b></a><a class="footer-top-link ft2-top" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a></div>
@@ -2282,9 +2294,7 @@
     <section class="promo-dialog" id="promo-dialog" data-promo-dialog role="dialog" aria-labelledby="promo-title" aria-describedby="promo-description" aria-modal="true">
       <button class="promo-close" type="button" data-promo-close aria-label="Close project offer">×</button>
       <div class="promo-banner-wrap">
-        <img class="promo-banner" data-promo-banner src="assets/images/welcome.webp" alt="Modern workspace with a laptop for website development" width="1672" height="941" loading="lazy" decoding="async">
-        
-        <span class="promo-banner-fallback" data-promo-banner-fallback hidden>Banner placeholder — add your image at<br>assets/images/popup-banner.webp</span>
+        <img class="promo-banner" data-promo-banner src="assets/images/image.png" alt="Modern workspace with a laptop for website development" width="1672" height="941" loading="lazy" decoding="async">
       </div>
       <div class="promo-copy">
         <h2 id="promo-title">Ready to Take Your Business Online?</h2>
@@ -2356,16 +2366,16 @@
     });
   </script>
   <!-- EmailJS official browser SDK (loaded once, before js/script.js). -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
   <script>
     /* ====== EMAILJS CONFIGURATION — replace with your own values from the EmailJS dashboard ======
        Only the PUBLIC key belongs here. Never add a private key or any password. */
     window.ODISHATECH_EMAILJS = {
       SERVICE_ID: "service_iinnvxh",          /* Email Services → Service ID */
       TEMPLATE_ID: "template_l7jjh8g",       /* Email Templates → "Contact Us" → Template ID */
-      PUBLIC_KEY: "hAOBT9Rrwt97GY435"         /* Account → General → Public Key (verify: currently identical to the template ID) */
+      PUBLIC_KEY: "hAOBT9Rrwt97GY435"         /* Account → General → Public Key */
     };
   </script>
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
