@@ -184,13 +184,22 @@ Do not use fake addresses, fabricated reviews, or misleading business informatio
 
 ## 9. Performance Improvements
 
-- The hero image is eager-loaded and prioritized; below-the-fold images use lazy loading and asynchronous decoding where appropriate.
-- The hero is served in responsive WebP sizes with a JPEG fallback; the large MSME logo uses responsive WebP with the original PNG as a fallback.
+- The hero image is eager-loaded and prioritized, with a matching responsive preload; below-the-fold images use lazy loading and asynchronous decoding where appropriate.
+- The promotional banner is served as responsive 480, 960, and 1280 pixel WebP images, with a JPEG fallback. The largest WebP is 116 KB versus 2.09 MB for the original PNG.
+- The MSME logo uses responsive WebP sources and a 920-pixel PNG fallback (274 KB versus 1.69 MB for the original fallback).
+- The featured service photo uses responsive 360, 480, 640, and 960 pixel WebP files while retaining the original as its high-resolution source. Header logos use 180-, 300-, and 600-pixel WebP variants; the two resizable third-party avatars request 112-pixel images instead of 740-pixel images.
 - The review endpoint loads independently of page rendering, uses a short session cache, and handles transient failures with a bounded retry.
 - The primary content remains visible if JavaScript or `IntersectionObserver` is unavailable; animations honor `prefers-reduced-motion`.
-- The existing image set already uses WebP for suitable photographic assets. Further compression or format changes should be checked visually before replacing source files.
+- The workflow animation caches its layout measurements between resize, load, and font updates instead of repeatedly measuring cards during scroll. Programmatic scrolling uses the broadly supported `auto` behavior.
+- Existing source images were retained; the original promotional and MSME PNGs were not deleted.
 
-Test deployed performance using Google PageSpeed Insights at https://pagespeed.web.dev/. No Core Web Vitals score is claimed without a deployed measurement.
+### Hosting and cache headers
+
+The repository's `CNAME` configures the custom domain for GitHub Pages; no Netlify configuration or `_headers` file is present. The live GitHub Pages responses inspected during this audit used gzip compression and a 10-minute cache lifetime. Repository files cannot override GitHub Pages response headers, so no cache policy was added and no change to the live cache lifetime is claimed. HTML and the dynamic review endpoint should not receive immutable caching.
+
+The user-provided Lighthouse baseline was 89 on mobile and desktop, both with `NO_LCP`. Local Lighthouse 12.8.2 runs through Edge varied: numeric mobile runs ranged from 58 to 63 (best observed FCP 3.4 s, LCP 4.6 s, TBT 520 ms, CLS 0), while the final mobile run and desktop run returned `NO_LCP`. The final image-delivery audit estimated 103 KiB of remaining savings, down from 414 KiB before the additional responsive sources. The hero and promotion images loaded and were visible in the local browser, and a simple control page produced an LCP entry, but the site's missing LCP event could not be isolated to a specific page element or script. These local runs are not a stable before/after comparison and do not establish a deployed score.
+
+Test deployed performance using Google PageSpeed Insights at https://pagespeed.web.dev/ after publishing these changes. The PageSpeed API rate-limited direct audit requests. Physical iOS device testing is also still required.
 
 ## 10. Future SEO Roadmap
 

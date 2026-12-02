@@ -579,6 +579,13 @@
     { t: .87, node: "node-tag-4", dot: "dot-tag-4" },
     { t: .97, node: "node-finish", dot: "dot-finish" }
   ];
+  timeline.forEach(function (item) {
+    item.nodeElement = section.querySelector("#" + item.node);
+    item.dotElement = item.dot ? section.querySelector("#" + item.dot) : null;
+    item.stemElement = item.stem ? section.querySelector("#" + item.stem) : null;
+  });
+  var layoutMetrics = null;
+  var stackedQuery = window.matchMedia("(max-width: 1200px)");
 
   /* Split hand-written notes into letters so they can be "written" one character at a time. */
   section.querySelectorAll(".sketch-accent").forEach(function (note) {
@@ -603,6 +610,12 @@
   curve.style.strokeDashoffset = String(pathLength);
 
   function setWorkflowProgress(progress) {
+    var metrics = getLayoutMetrics();
+    var lineProgress = 0;
+    if (stackedQuery.matches && metrics.hasLine) {
+      var reveal = window.innerHeight * STACK_REVEAL - (metrics.canvasTop - window.pageYOffset) + metrics.firstHeight / 2;
+      lineProgress = reducedMotion.matches ? metrics.lineLength : Math.max(0, Math.min(metrics.lineLength, reveal - metrics.lineTop));
+    }
     currentProgress = Math.max(0, Math.min(1, progress));
     curve.style.strokeDashoffset = String(pathLength * (1 - currentProgress));
     curve.style.opacity = currentProgress <= .005 ? "0" : "1";
@@ -616,29 +629,16 @@
     }
 
     timeline.forEach(function (item) {
-      var node = section.querySelector("#" + item.node);
-      var dot = section.querySelector("#" + item.dot);
-      var stem = item.stem ? section.querySelector("#" + item.stem) : null;
       var active = currentProgress >= item.t;
-      if (node) node.classList.toggle("active", active);
-      if (dot) dot.classList.toggle("active", active);
-      if (stem) stem.classList.toggle("active", active);
+      if (item.nodeElement) item.nodeElement.classList.toggle("active", active);
+      if (item.dotElement) item.dotElement.classList.toggle("active", active);
+      if (item.stemElement) item.stemElement.classList.toggle("active", active);
     });
 
-    if (window.matchMedia("(max-width: 1200px)").matches) {
-      // The line runs from the centre of marker 01 to the centre of marker 04 and stops there.
-      var first = section.querySelector("#node-card-1");
-      var last = section.querySelector("#node-card-4");
-      if (first && last) {
-        var lineTop = first.offsetTop + first.offsetHeight / 2;
-        var lineLen = Math.max(0, last.offsetTop + last.offsetHeight / 2 - lineTop);
-        canvas.style.setProperty("--line-top", Math.round(lineTop) + "px");
-        canvas.style.setProperty("--line-len", Math.round(lineLen) + "px");
-        // The filled part follows the scroll: it reaches a marker just as that card is revealed.
-        var reveal = window.innerHeight * STACK_REVEAL - canvas.getBoundingClientRect().top + first.offsetHeight / 2;
-        var filled = reducedMotion.matches ? lineLen : Math.max(0, Math.min(lineLen, reveal - lineTop));
-        canvas.style.setProperty("--workflow-line-progress", Math.round(filled) + "px");
-      }
+    if (stackedQuery.matches && metrics.hasLine) {
+      canvas.style.setProperty("--line-top", Math.round(metrics.lineTop) + "px");
+      canvas.style.setProperty("--line-len", Math.round(metrics.lineLength) + "px");
+      canvas.style.setProperty("--workflow-line-progress", Math.round(lineProgress) + "px");
     }
   }
 
@@ -656,13 +656,62 @@
 
   function isPinned() { return pinQuery.matches && !reducedMotion.matches && !!runway; }
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
-  function runwayRange() { return Math.max(1, runway.offsetHeight - window.innerHeight); }
-  function runwayTop() { return runway.getBoundingClientRect().top + window.pageYOffset; }
+  function getLayoutMetrics() {
+    if (layoutMetrics) return layoutMetrics;
+    var scrollY = window.pageYOffset;
+    var canvasTop = canvas.getBoundingClientRect().top + scrollY;
+    var points = [];
+    for (var n = 1; n <= 4; n += 1) {
+      var card = section.querySelector("#node-card-" + n);
+      var item = null;
+      for (var itemIndex = 0; itemIndex < timeline.length; itemIndex += 1) {
+        if (timeline[itemIndex].node === "node-card-" + n) {
+          item = timeline[itemIndex];
+          break;
+        }
+      }
+      if (!card || !item) continue;
+      var y = canvasTop + card.offsetTop - window.innerHeight * STACK_REVEAL;
+      if (points.length && y <= points[points.length - 1].y) y = points[points.length - 1].y + 1;
+      points.push({ y: y, t: item.t });
+    }
+    if (points.length) {
+      points.unshift({ y: points[0].y - window.innerHeight * .25, t: 0 });
+      points.push({ y: points[points.length - 1].y + window.innerHeight * .35, t: 1 });
+    }
+
+    var first = section.querySelector("#node-card-1");
+    var last = section.querySelector("#node-card-4");
+    var lineTop = 0;
+    var lineLength = 0;
+    var firstHeight = 0;
+    if (first && last) {
+      firstHeight = first.offsetHeight;
+      lineTop = first.offsetTop + firstHeight / 2;
+      lineLength = Math.max(0, last.offsetTop + last.offsetHeight / 2 - lineTop);
+    }
+
+    layoutMetrics = {
+      points: points,
+      canvasTop: canvasTop,
+      lineTop: lineTop,
+      lineLength: lineLength,
+      firstHeight: firstHeight,
+      hasLine: !!(first && last),
+      runwayTop: runway ? runway.getBoundingClientRect().top + scrollY : 0,
+      runwayHeight: runway ? runway.offsetHeight : 0
+    };
+    return layoutMetrics;
+  }
+  function invalidateLayoutMetrics() { layoutMetrics = null; }
+  function runwayRange() { return Math.max(1, getLayoutMetrics().runwayHeight - window.innerHeight); }
+  function runwayTop() { return getLayoutMetrics().runwayTop; }
 
   function progressFromScroll() {
     if (reducedMotion.matches) return 1;
+    var metrics = getLayoutMetrics();
     if (isPinned()) {
-      return clamp01((-runway.getBoundingClientRect().top / runwayRange()) / PIN_END);
+      return clamp01(((window.pageYOffset - metrics.runwayTop) / Math.max(1, metrics.runwayHeight - window.innerHeight)) / PIN_END);
     }
     return stackedProgress(window.pageYOffset);
   }
@@ -670,21 +719,7 @@
   /* Stacked layout: map the scroll position to progress so that Step k becomes active exactly when
      its card reaches the reveal line, giving a one-by-one reveal that follows the real card positions. */
   function stackedPoints() {
-    var vh = window.innerHeight;
-    var canvasTop = canvas.getBoundingClientRect().top + window.pageYOffset;
-    var pts = [];
-    for (var n = 1; n <= 4; n++) {
-      var card = section.querySelector("#node-card-" + n);
-      var item = timeline.filter(function (entry) { return entry.node === "node-card-" + n; })[0];
-      if (!card || !item) continue;
-      var y = canvasTop + card.offsetTop - vh * STACK_REVEAL;
-      if (pts.length && y <= pts[pts.length - 1].y) y = pts[pts.length - 1].y + 1;
-      pts.push({ y: y, t: item.t });
-    }
-    if (!pts.length) return pts;
-    pts.unshift({ y: pts[0].y - vh * .25, t: 0 });
-    pts.push({ y: pts[pts.length - 1].y + vh * .35, t: 1 });
-    return pts;
+    return getLayoutMetrics().points;
   }
   function stackedProgress(scrollY) {
     var pts = stackedPoints();
@@ -727,7 +762,7 @@
     } else {
       top = stackedScrollFor(value);
     }
-    window.scrollTo({ top: Math.max(0, top), behavior: behavior || "instant" });
+    window.scrollTo({ top: Math.max(0, top), behavior: behavior || "auto" });
   }
 
   function scrollTopOfJourney(behavior) {
@@ -808,8 +843,13 @@
   });
   slider.addEventListener("input", function () { scrollToProgress(Number(slider.value) / 100); });
   window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-  window.addEventListener("load", requestUpdate);
+  function updateLayoutMetrics() {
+    invalidateLayoutMetrics();
+    requestUpdate();
+  }
+  window.addEventListener("resize", updateLayoutMetrics, { passive: true });
+  window.addEventListener("load", updateLayoutMetrics, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateLayoutMetrics);
   setWorkflowProgress(progressFromScroll());
 }());
 /* ==========================================================================

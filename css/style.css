@@ -755,6 +755,7 @@ h1,h2,h3,p { margin-top: 0; }
 .promo-close { position:absolute;z-index:2;top:27px;right:27px;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.76);border-radius:50%;background:rgba(7,21,47,.82);color:#fff;font-size:25px;line-height:1;cursor:pointer;transition:background .2s,transform .2s; }
 .promo-close:hover { background:#0866FF; }
 .promo-banner-wrap { position:relative;flex:0 0 60%;min-height:0;overflow:hidden;border-radius:17px;background:linear-gradient(120deg,#0866FF,#07152F 65%,#00B8FF); }
+.promo-banner-wrap picture { display:block;width:100%;height:100%; }
 .promo-banner { width:100%;height:100%;object-fit:cover;object-position:center center; }
 .promo-banner[hidden] { display:none; }
 .promo-copy { flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:4px 8px 2px;text-align:center; }

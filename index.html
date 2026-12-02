@@ -27,6 +27,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+    imagesrcset="assets/images/hero-laptop-360.webp 360w, assets/images/hero-laptop-640-optimized.webp 640w, assets/images/hero-laptop-1080.webp 1080w, assets/images/hero-laptop.webp 1586w"
+    imagesizes="(max-width: 400px) calc(100vw - 60px), (max-width: 580px) calc(100vw - 74px), (max-width: 600px) 511px, (max-width: 767px) 524px, (max-width: 1023px) 532px, (max-width: 1242px) calc(50vw - 111px), 510px">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -229,7 +232,7 @@
   <header class="site-header" id="top">
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="OdishaTech home">
-        <img src="assets/images/odishatech-logo-transparent.webp" alt="OdishaTech — Website Development and Digital Solutions" width="1984" height="793">
+        <img src="assets/images/odishatech-logo-transparent-600.webp" srcset="assets/images/odishatech-logo-transparent-180.webp 180w, assets/images/odishatech-logo-transparent-300.webp 300w, assets/images/odishatech-logo-transparent-600.webp 600w" sizes="(max-width: 767px) 138px, (max-width: 1100px) 148px, 164px" alt="OdishaTech — Website Development and Digital Solutions" width="600" height="240">
       </a>
       <div class="desktop-links">
         <a href="#top">Home</a><a href="#about-us">About</a><a href="#services">Services</a>
@@ -299,8 +302,8 @@
               <!-- HERO RATING PHOTOS: change the 3 image links (src) below -->
               <div class="hero-reference-avatars ot-ml-auto ot-flex ot-overflow-hidden sm:ot-ml-2" aria-hidden="true">
                 <img class="ot-h-7 ot-w-7 ot-rounded-full ot-object-cover ot-ring-2 ot-ring-white" src="https://static.vecteezy.com/system/resources/thumbnails/049/174/246/small/a-smiling-young-indian-man-with-formal-shirts-outdoors-photo.jpg" alt="" width="28" height="28" loading="lazy" decoding="async">
-                <img class="-ot-ml-2 ot-h-7 ot-w-7 ot-rounded-full ot-object-cover ot-ring-2 ot-ring-white" src="https://img.magnific.com/free-photo/cheerful-indian-businessman-smiling-closeup-portrait-jobs-career-campaign_53876-129417.jpg?semt=ais_hybrid&w=740&q=80" alt="" width="28" height="28" loading="lazy" decoding="async">
-                <img class="-ot-ml-2 ot-h-7 ot-w-7 ot-rounded-full ot-object-cover ot-ring-2 ot-ring-white" src="https://img.magnific.com/free-photo/indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-122351.jpg?semt=ais_hybrid&w=740&q=80" alt="" width="28" height="28" loading="lazy" decoding="async">
+                <img class="-ot-ml-2 ot-h-7 ot-w-7 ot-rounded-full ot-object-cover ot-ring-2 ot-ring-white" src="https://img.magnific.com/free-photo/cheerful-indian-businessman-smiling-closeup-portrait-jobs-career-campaign_53876-129417.jpg?semt=ais_hybrid&amp;w=112&amp;q=75" alt="" width="28" height="28" loading="lazy" decoding="async">
+                <img class="-ot-ml-2 ot-h-7 ot-w-7 ot-rounded-full ot-object-cover ot-ring-2 ot-ring-white" src="https://img.magnific.com/free-photo/indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-122351.jpg?semt=ais_hybrid&amp;w=112&amp;q=75" alt="" width="28" height="28" loading="lazy" decoding="async">
               </div>
             </div>
 
@@ -328,8 +331,8 @@
                 <span class="hl-cam" aria-hidden="true"></span>
                 <div class="hl-browser">
                   <picture class="hl-bg">
-                    <source type="image/webp" srcset="assets/images/hero-laptop-640.webp 640w, assets/images/hero-laptop-1080.webp 1080w, assets/images/hero-laptop.webp 1586w" sizes="(max-width: 760px) calc(100vw - 48px), 560px">
-                    <img class="hl-screen-image" src="assets/images/hero-laptop-fallback.jpg" alt="OdishaTech custom boutique hotel website design preview on laptop" width="1586" height="992" loading="eager" fetchpriority="high" decoding="async">
+                    <source type="image/webp" srcset="assets/images/hero-laptop-360.webp 360w, assets/images/hero-laptop-640-optimized.webp 640w, assets/images/hero-laptop-1080.webp 1080w, assets/images/hero-laptop.webp 1586w" sizes="(max-width: 400px) calc(100vw - 60px), (max-width: 580px) calc(100vw - 74px), (max-width: 600px) 511px, (max-width: 767px) 524px, (max-width: 1023px) 532px, (max-width: 1242px) calc(50vw - 111px), 510px">
+                    <img class="hl-screen-image" src="assets/images/hero-laptop.webp" alt="OdishaTech custom boutique hotel website design preview on laptop" width="1586" height="992" loading="eager" fetchpriority="high" decoding="async">
                   </picture>
                 </div>
               </div>
@@ -369,7 +372,7 @@
           <article class="service-feature reveal">
             <div class="feature-top"><span class="feature-number">01 / FEATURED SERVICE</span><span class="feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
             <div class="service-illustration">
-              <img class="content-photo" src="assets/images/image-featured.webp" alt="Team collaborating around a laptop on a business website project" width="1254" height="1254" loading="lazy" decoding="async">
+              <img class="content-photo" src="assets/images/image-featured-640.webp" srcset="assets/images/image-featured-360.webp 360w, assets/images/image-featured-480.webp 480w, assets/images/image-featured-640.webp 640w, assets/images/image-featured-960.webp 960w, assets/images/image-featured.webp 1254w" sizes="(max-width: 900px) calc(100vw - 54px), 500px" alt="Team collaborating around a laptop on a business website project" width="640" height="640" loading="lazy" decoding="async">
             </div>
             <div class="feature-body">
               <span class="feature-kicker">01 / THE FOUNDATION</span>
@@ -1994,7 +1997,7 @@
         <div class="ab2-logo-panel">
           <picture>
             <source type="image/webp" srcset="assets/images/msme-460.webp 460w, assets/images/msme-920.webp 920w" sizes="(max-width: 640px) calc(100vw - 72px), 460px">
-            <img class="ab2-msme-logo" src="assets/images/msme.png" alt="Ministry of MSME, Government of India" width="2170" height="725" loading="lazy" decoding="async">
+            <img class="ab2-msme-logo" src="assets/images/msme-fallback-920.png" alt="Ministry of MSME, Government of India" width="920" height="307" loading="lazy" decoding="async">
           </picture>
         </div>
 
@@ -2294,7 +2297,10 @@
     <section class="promo-dialog" id="promo-dialog" data-promo-dialog role="dialog" aria-labelledby="promo-title" aria-describedby="promo-description" aria-modal="true">
       <button class="promo-close" type="button" data-promo-close aria-label="Close project offer">×</button>
       <div class="promo-banner-wrap">
-        <img class="promo-banner" data-promo-banner src="assets/images/image.png" alt="Modern workspace with a laptop for website development" width="1672" height="941" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="assets/images/promo-banner-480.webp 480w, assets/images/promo-banner-960.webp 960w, assets/images/promo-banner-1280.webp 1280w" sizes="(max-width: 520px) calc(100vw - 42px), 480px">
+          <img class="promo-banner" data-promo-banner src="assets/images/promo-banner-fallback.jpg" alt="Modern workspace with a laptop for website development" width="1280" height="720" loading="eager" fetchpriority="low" decoding="async">
+        </picture>
       </div>
       <div class="promo-copy">
         <h2 id="promo-title">Ready to Take Your Business Online?</h2>
